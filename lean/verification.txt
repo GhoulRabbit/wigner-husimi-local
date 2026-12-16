@@ -1,0 +1,31 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Mathlib pin in lakefile.toml. Fresh build with -DwarningAsError=true.
+Only the named mathematical statements below are checked.
+
+Phase/Angles.lean  SHA-256 3c21cd99d51358445f939d72065895020a70ce7e9b36e0e2ab8890e174fed141
+Phase/Geometry.lean  SHA-256 380dfdc85a018bef62ead33e2f3649fd6c6f94d2638ffe4739ebddf34af85925
+Phase/Barrier.lean  SHA-256 4f755d427623c45a26dd0cd023b6454f0140629aa4c436cf7cb7e743b19f4c51
+Phase/Gap.lean  SHA-256 1dd893dbbaec308aeae62fbe1b7ba5aa864e1f5f866fea5fab7718b60ec508ee
+Phase.lean  SHA-256 4ed66c227ec5b9f5a63bac6a4707cb8cf6787dd6781e6ac5fcf938fab36e38bf
+
+Phase.twelve_sum  [Classical.choice, Quot.sound, propext]
+Phase.angle_lower  [Classical.choice, Quot.sound, propext]
+Phase.three_mode_excess  [Classical.choice, Quot.sound, propext]
+Phase.finite_margin  [Classical.choice, Quot.sound, propext]
+Phase.triangle  [Classical.choice, Quot.sound, propext]
+Phase.inner  [Classical.choice, Quot.sound, propext]
+Phase.outer  [Classical.choice, Quot.sound, propext]
+Phase.angular_bound  [Classical.choice, Quot.sound, propext]
+Phase.cutoff_range  [Classical.choice, Quot.sound, propext]
+Phase.barrier_bounds  [Classical.choice, Quot.sound, propext]
+Phase.curvature_payment  [Classical.choice, Quot.sound, propext]
+Phase.reserve  [Classical.choice, Quot.sound, propext]
+Phase.barrier_cost  [Classical.choice, Quot.sound, propext]
+Phase.oscillation_discount  [Classical.choice, Quot.sound, propext]
+Phase.no_splitting  [Classical.choice, Quot.sound, propext]
+Phase.gap_from_core  [Classical.choice, Quot.sound, propext]
+Phase.vector_gain  [Classical.choice, Quot.sound, propext]
+Phase.relative_gap  [Classical.choice, Quot.sound, propext]
+
+4 proof modules, one aggregate import, 18 theorems.
+Exit status 0.

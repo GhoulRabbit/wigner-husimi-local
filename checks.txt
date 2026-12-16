@@ -1,0 +1,6 @@
+Angular sum lower endpoint 16673/2500
+Three-mode asymptotic lower endpoint 39298261/39270000
+Distinct unordered midpoints including vacuum 91
+Three-mode finite lower endpoint 39077415362312323/39070312890625000
+Certified finite ratio > 1.00017
+Rational barrier triangles tested 7214

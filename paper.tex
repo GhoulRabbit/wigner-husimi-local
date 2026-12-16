@@ -1,0 +1,644 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathcal E}
+\newcommand{\W}{\mathcal W}
+\newcommand{\D}{\mathcal D}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dm}{\,dm}
+\newcommand{\dd}{\,d}
+\newcommand{\sg}{\sigma}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\op}{\rangle\langle}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\trn}[1]{\|#1\|_{\rm tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\hypersetup{pdftitle={Wigner negativity near coherent states and a three-mode counterexample},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Wigner negativity near coherent states\\
+and a three-mode counterexample\par}
+\vspace{5pt}{\large Zirun Nie\par}
+Qiuzhen College, Tsinghua University\par
+17 December 2026 \quad Version 1.0
+\end{center}
+\section*{Abstract}
+Gagatsos asked whether the excess of the order-$1/2$ Husimi entropy over its coherent value bounds Wigner logarithmic negativity. We prove a strengthened inequality in a trace-norm neighborhood of all one-mode coherent states, uniformly over mixed states and without an energy constraint. Globally, the optimal one-mode factor is attained and lies in $[1,\sqrt2)$. The conjecture is that it equals one. In three or more modes the proposed inequality fails even for pure states arbitrarily close to the vacuum in trace norm. At sufficiently small excess entropy the inequality holds in each fixed dimension. The optimal factor grows at exponential rate $\sqrt2$ per mode. The proof separates two effects. A scalar inequality for holomorphic functions controls small perturbations that grow in the Gaussian tail. For distant wave packets the real part of a cross-Wigner distribution costs a factor $2/\pi$. In one mode this outweighs the loss in a sharp bilinear estimate. In three modes twelve directions of squeezing reverse the balance.
+
+\section{Two ways of approaching the vacuum}
+
+Consider a superposition of the vacuum and a distant coherent state of amplitude weight $t$. The interference lies halfway between them. Even when $t$ is small, its negative part can have mass of order $t$. A Taylor expansion at the vacuum with a fixed finite list of photon numbers misses this effect. There is a second difficulty. A vector of arbitrarily small Hilbert norm can have arbitrarily large integrated coherent amplitude. We will need to control the interference \emph{within} such a vector as well as its interference with the vacuum.
+
+Write $z=(q-ip)/\sqrt2\in\C^d$, so that $\bar z$ is the usual coherent amplitude, and use $dm(z)=\pi^{-d}d^{2d}z$. We take $\hbar=1$. For a positive trace-class operator $\rho$, let
+\[
+  Q_\rho(z)=\bra{\bar z}\rho\ket{\bar z},\qquad
+  W_\rho(z)=2^d\Tr\big(\rho D(2\bar z)\Pi\big).
+\]
+Here $D$ is Weyl displacement, $\Pi$ is parity and $\ket{\bar z}=D(\bar z)\ket{0}$. Both symbols integrate to $\Tr\rho$ in the class studied below. Put
+\[
+   \E(\rho)=2^{-d}\int\sqrt{Q_\rho}\dm,\qquad
+   \W(\rho)=\int |W_\rho|\dm.
+\]
+We always assume $\E<\infty$ and exclude the zero operator when forming ratios. For a unit-trace state, $2\log\E$ is the excess of the order-$1/2$ Husimi entropy above the coherent value. In the convention of densities with respect to $dq\dd p$, $\E^2=(8\pi)^{-d}(\int\sqrt{Q_{\rm phys}}\dd q\dd p)^2$. The proposed bound \cite{G} is
+\begin{equation}\label{goal}
+                         \W(\rho)\le \E(\rho)^2.
+\end{equation}
+Both sides are homogeneous of degree one and invariant under displacement. Both equal one on normalized coherent states. Set
+\[
+ C_d=\sup_\rho\frac{\W(\rho)}{\E(\rho)^2},
+ \qquad
+ \D(\rho)=\inf_z\trn{\rho-\ket{\bar z}\bra{\bar z}},
+\]
+using the trace norm without a factor $1/2$.
+
+\begin{theorem}\label{one}
+In one mode there are constants $\eta,\delta>0$ such that every state of trace one with $\D(\rho)<\eta$ satisfies
+\begin{equation}\label{local}
+            \W(\rho)-1\le(1-\delta)(\E(\rho)^2-1).
+\end{equation}
+Moreover $1\le C_1<\sqrt2$ and a pure state attains $C_1$. Every maximizing sequence of pure vectors normalized by $\E=1$ has a subsequence converging in integrated coherent amplitude after displacements.
+\end{theorem}
+
+\begin{theorem}\label{many}
+For each fixed $d$, \eqref{local} holds with $\delta=1/250000$ for all states of trace one with $\E(\rho)-1$ sufficiently small, and
+\[
+       2^{d/2}/\pi\le C_d<2^{d/2},\qquad
+                   \lim_{d\to\infty} C_d^{1/d}=\sqrt2.
+\]
+For every $d\ge3$ there exist unit vectors tending to the vacuum in Hilbert norm for which
+\[
+           \liminf\frac{\W}{\E^2}>1.0006.
+\]
+They may be taken to be finite superpositions of displaced pure Gaussian states.
+\end{theorem}
+
+The local assertions are strict in \eqref{goal} away from coherent states by the generalized Wehrl inequality \cite{FNT}. The counterexamples have large $\E$, despite their trace distance going to zero. Proposition~\ref{explicit} gives a finite example with a certified margin. Corollary~\ref{limit} identifies the exact trace-local supremum by an average of cross-Wigner norms. The values of $C_1$ and $C_2$ remain open. If $C_1>1$, a counterexample maximizing the ratio exists at a positive trace distance from the coherent states.
+
+Gagatsos \cite{G} proved $C_1\le2$, reduced the question to pure states and asked about local maximality and the multimode extension. These are questions (i) and (iii) in the conclusion of that paper. The one-mode problem is also listed as F19 in \cite{F19}. Senge \cite[Section 10.18.6]{S} treated finite photon-number directions and pure states on each fixed truncation. In particular, his quadratic term already exhibits the cancellation in the displacement direction. The uniformity as the truncation grows is essential here. Wang \cite{W} treated all phase-invariant states. The order interval for that class is studied in \cite{N}. For coherent superpositions in particular two-dimensional subspaces see \cite{O}. Our argument allows arbitrary off-diagonal entries.
+
+We begin with a bilinear inequality whose constant is sharp in every dimension. We then determine how much of that constant survives when packets are spatially separated. The same oscillatory integral that prevents splitting in one mode produces the counterexample in three. Finally we analyze perturbations whose integrated coherent amplitude is small. This requires an estimate at the line where the interference with the vacuum changes sign.
+
+\section{The sharp cross-Wigner estimate}
+
+Use $G_s(z)=s^{-d}\exp(-|z|^2/s)$ and convolution with $dm$. The vacuum has Wigner density $G_{1/2}$ and Husimi density $G_1$. Write $W_{f,g}$ for the symbol of $\ket f\bra g$, $W_f=W_{f,f}$, and $\E(f)=\E(\ket f\bra f)$. Recall the two facts about coherent amplitudes we use. For a vector $f$,
+\[
+               \|f\|_2\le \E(f).
+\]
+For states of trace one, $\E\ge1$, and $\E\to1$ implies $\D\to0$ in each fixed dimension. These follow from \cite[Theorem 3 and Remark 12]{FNT}, applied to the convex function $-\sqrt u$. The squared $L^2(dm)$ norm of $\langle\bar z|f\rangle$ equals $\|f\|_2^2$ by the resolution of the identity.
+
+\begin{proposition}\label{cross}
+For any two vectors of finite integrated coherent amplitude,
+\begin{equation}\label{bilinear}
+             \|W_{f,g}\|_1\le 2^{d/2}\E(f)\E(g).
+\end{equation}
+The inequality is strict for two nonzero vectors. The constant is optimal.
+\end{proposition}
+
+\begin{proof}
+Send $f\otimes g$ through the balanced beam splitter with output coordinates $(z,y)$ and input coordinates $((z+y)/\sqrt2,(z-y)/\sqrt2)$. Denote the reduced operator on the first output by $\tau$. The coherent amplitude is the product of the input amplitudes at these two arguments. This follows first on coherent vectors and then by linearity and continuity. At each fixed $z$, taking a coherent matrix element on the first output leaves a vector on the second. Its squared norm is $Q_\tau(z)$. The preceding norm inequality on this second vector and integration over $z$ give
+\begin{equation}\label{conditional}
+      2^{2d}\E(f)\E(g)\ \ge\ 2^d\int \sqrt{Q_\tau}\dm.
+\end{equation}
+
+The reduced Wigner density is the positive density in the interference formula \cite{VC},
+\begin{equation}\label{interference}
+ W_\tau(z)=2^d(W_f*W_g)(\sqrt2 z)
+          =2^{-d}|W_{f,g}(z/\sqrt2)|^2.
+\end{equation}
+For the first equality integrate the joint Wigner function in $y$. The change of variables follows by conjugating the displacements by the real orthogonal beam splitter, which preserves total parity. For the second, the symbol of $D(2\bar u)\Pi g$ is $W_g(2u-\cdot)$. Pairing it with $W_f$ by the Moyal identity gives $|\bra g D(2\bar u)\Pi\ket f|^2$. In our normalization $\int W_f W_g\dm=|\langle f,g\rangle|^2$. One can first take Schwartz vectors. The convolutions then pass to arbitrary vectors by $L^2$ continuity of the Wigner transform and the operator matrix elements by Hilbert space continuity.
+
+Pairing with a coherent state gives $Q_\tau=G_{1/2}*W_\tau$. Strict concavity of the square root and full support of the Gaussian imply
+\[
+ \int\sqrt{Q_\tau}\dm>\int\sqrt{W_\tau}\dm
+                 =2^{d/2}\|W_{f,g}\|_1
+\]
+if $f$ and $g$ are nonzero. Indeed, $W_\tau$ is then integrable, nonnegative and nonconstant, and the left side is finite by \eqref{conditional}. This proves \eqref{bilinear}. The examples below show sharpness.
+\end{proof}
+
+We also use vectors $F=(f_j)$ with a separable auxiliary Hilbert space. Their symbols refer to the partial trace, so that
+\[
+ W_{F,H}=\sum_j W_{f_j,h_j},\qquad
+ \E(F)=2^{-d}\int\Big(\sum_j|\langle\bar z|f_j\rangle|^2\Big)^{1/2}\dm(z).
+\]
+Minkowski's integral inequality gives $(\sum_j\E(f_j)^2)^{1/2}\le \E(F)$. Thus \eqref{bilinear} extends to $F,H$ by the triangle and Cauchy--Schwarz inequalities. In particular $C_d\le2^{d/2}$. The same argument with the optimal \emph{diagonal} constant on pure vectors shows that this constant suffices for positive operators, as in \cite[Proposition 1]{G}. Every positive trace-class operator has such a representation by its spectral decomposition.
+
+\head{Squeezed Gaussians.}
+For a centered pure one-mode Gaussian $f$ write its Wigner density in the two real coordinates of $z$ as
+\[
+       W_f(z)=2\exp(-2z^{\mathsf T}A^{-1}z),\qquad
+       A=R_\theta\operatorname{diag}(e^{2r},e^{-2r})R_\theta^{\mathsf T}.
+\]
+Here $R_\theta$ rotates by $\theta$. A rescaling of the vacuum followed by a phase rotation gives this state. For another such vector $g$ with matrix $B$, ordinary Gaussian convolution and \eqref{interference} give
+\begin{equation}\label{det}
+  \E(f)=\det((A+I)/2)^{1/4}=\sqrt{\cosh r},\qquad
+  \|W_{f,g}\|_1=\det((A+B)/2)^{1/4}.
+\end{equation}
+Indeed the real covariance matrices of $Q_f$ and $W_\tau$ are $(A+I)/4$ and $(A+B)/8$, respectively. The integral of the square root of a normalized Gaussian scales as the fourth root of its covariance determinant. The vacuum fixes both constants.
+
+At equal squeezing and angular separation $\theta$, expansion of the second determinant gives
+\begin{equation}\label{gauss}
+   \frac{\|W_{f,g}\|_1}{\E(f)\E(g)}
+    =\frac{(1+\sinh^2(2r)\sin^2\theta)^{1/4}}{\cosh r}
+    \longrightarrow \sqrt{2|\sin\theta|}.
+\end{equation}
+Taking $\theta=\pi/2$ and then tensor powers proves the optimality claim in Proposition~\ref{cross}. On the diagonal the same Gaussian calculation gives $\W=1$ throughout. We next show how to retain some of the off-diagonal gain in a single pure state.
+
+\section{Separating the interference terms}
+
+Let $T_u=D(\bar u)$ and $\sg(u,v)=\im\sum_j\bar u_j v_j$. The Weyl relations give
+\begin{equation}\label{translate}
+ W_{T_u f,T_v g}(z)=
+ e^{i\sg(v,u)+2i\sg(u-v,z)}
+ W_{f,g}\big(z-(u+v)/2\big).
+\end{equation}
+Thus the center of a cross term depends on the sum of the displacements. Its frequency depends on their difference.
+
+\begin{lemma}\label{packing}
+Let $f_1,\ldots,f_m$ have finite $\E$, and choose $u_j$ such that all the sums $u_i+u_j$, $i\le j$, are distinct. Put $F_L=\sum_j T_{L u_j}f_j$. Then
+\begin{align}
+ \lim_{L\to\infty}\E(F_L)&=\sum_j \E(f_j),\label{EL}\\
+ \lim_{L\to\infty}\W(F_L)&=\sum_j\W(f_j)
+      +\frac4\pi\sum_{i<j}\|W_{f_i,f_j}\|_1.\label{WL}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The coherent amplitudes translate in modulus. Truncate each to a fixed ball before translating. The translated balls become disjoint and the total error is at most the sum of the $L^1$ tails. This gives \eqref{EL}. For \eqref{WL} group each cross term with its conjugate and use the same argument at the distinct midpoints. By \eqref{translate} it remains to check, for an integrable complex function $V$ and a nonzero real linear functional $\ell$, that
+\begin{equation}\label{mean}
+ \int |\re(e^{iL\ell(z)+i\beta_L}V(z))|\dm(z)
+        \longrightarrow \frac2\pi\|V\|_1.
+\end{equation}
+Expand $|\cos t|$ in its absolutely convergent Fourier series. For each nonconstant frequency $k$, the Riemann--Lebesgue lemma applies to $|V|e^{ik\arg V}$. The phases $\beta_L$ have no effect on convergence. The constant coefficient is $2/\pi$.
+\end{proof}
+
+\begin{proof}[Proof of the counterexample in Theorem~\ref{many}]
+Take $d=3$. For $j=0,\ldots,11$ let $g_j$ be the third tensor power of the squeezed vector with squeezing $r$ and angle $j\pi/12$. All twelve vectors have $\E(g_j)=(\cosh r)^{3/2}=:M_r$. In Lemma~\ref{packing} take the vacuum at the origin and put $\epsilon g_j$ at $3^j u$ for a fixed nonzero $u$. Ternary expansion distinguishes all unordered sums, including those with the origin. Our vectors are
+\[
+         F_{\epsilon,r,L}=\ket0+\epsilon\sum_{j=0}^{11}T_{L3^j u}g_j .
+\]
+We have $\|F_{\epsilon,r,L}-\ket0\|_2\le12\epsilon$, independently of $r,L$. For fixed $\epsilon>0$ and $r$, let $L$ tend to infinity. Retaining only the interference between distinct squeezed packets gives
+\[
+ \lim_{L\to\infty}\frac{\W(F_{\epsilon,r,L})}{\E(F_{\epsilon,r,L})^2}
+ \ge
+ \frac{4\epsilon^2 M_r^2}{\pi(1+12\epsilon M_r)^2}
+ \sum_{i<j}\frac{\|W_{g_i,g_j}\|_1}{M_r^2}.
+\]
+The sum uses just the twelve squeezed packets. Let $r$ tend to infinity. By \eqref{gauss} each summand tends to $(2|\sin((i-j)\pi/12)|)^{3/2}$. Each nonzero difference modulo twelve occurs twelve times among ordered pairs. The limiting lower bound therefore equals
+\begin{equation}\label{twelve}
+     \frac{\sqrt2}{3\pi}\sum_{k=0}^{11}
+              \big(\sin(k\pi/12)\big)^{3/2}>1.0006 .
+\end{equation}
+
+For completeness, the first five positive summands exceed, respectively,
+\[
+            0.1316,\quad 0.3535,\quad 0.5945,\quad 0.8058,\quad 0.9492.
+\]
+Cube the lower bounds $0.2588,0.5,0.7071,0.866,0.9659$ for the corresponding sines and compare with the squares of the displayed numbers. The sine bounds follow from the angle addition formulas. Reflection and the middle term give a sum greater than $6.669$. Use $\sqrt2>1.4142$ and $\pi<3.1416$.
+
+Choose a number strictly between $1.0006$ and the left side of \eqref{twelve}. For each $\epsilon\downarrow0$, first take finite $r$ large enough, then finite $L$ large enough to exceed this number. Normalization preserves the ratio and the convergence to the vacuum. Tensoring with further vacuum modes preserves both properties. In these examples $\E$ can tend to infinity by taking $\epsilon M_r\to\infty$.
+\end{proof}
+
+For the lower bound on $C_d$ in general, take two equally weighted packets at perpendicular angles, each a $d$-fold tensor power with squeezing $r$. Send their separation to infinity and then let $r\to\infty$. By \eqref{WL} and \eqref{gauss}, their interference alone contributes $2^{d/2}/\pi$ to the limiting ratio. In dimension three this falls short of one. The twelve angles in \eqref{twelve} increase the proportion of distinct pairs while maintaining enough angular separation.
+
+\begin{proposition}\label{explicit}
+In three modes take the twelve $g_j$ above with $e^r=100$, put $L=10^{10}$ and take any unit $u\in\C^3$. The finite vector
+\[
+                   F=\sum_{j=0}^{11}T_{L3^j u}g_j
+\]
+satisfies $\W(F)>1.00017\,\E(F)^2$. The phases of the twelve summands may be chosen arbitrarily.
+\end{proposition}
+
+\begin{proof}
+Set $M=M_r$ and $V_{ij}=W_{g_i,g_j}$. We will use the two bounds
+\[
+ \int |z||V_{ij}(z)|\dm(z)<8000M^2,\qquad
+                    \|\nabla V_{ij}\|_1<32000M^2 .
+\]
+To see them, resolve each input into coherent vectors. Its absolute coefficient density divided by $8M$ is a probability density. It is the normalized square root of the input Husimi Gaussian, so its mean squared radius equals $3(100^2+100^{-2}+2)/2<123^2$. For a pair of coherent vectors at $v,w$ the modulus of the symbol is $G_{1/2}$ translated to $(v+w)/2$. Its first absolute moment is at most $(|v|+|w|)/2+\sqrt6/2$, and its symbol has gradient norm in $L^1$ at most $2\sqrt6+2|v-w|$ by \eqref{translate}. Integrating these estimates against the two coefficient densities proves both bounds.
+
+Group reverse pairs together. The balls of radius $L/5$ about their midpoints, including the diagonal centers, are disjoint. Restrict each group to its ball and apply the triangle inequality to the discarded parts. Relative to the sum of the separate $L^1$ norms the loss is at most twice the sum of their tails, hence at most $144\cdot80000M^2/L$. In each off-diagonal ordered term, replacing the norm of the real part by $2\|V_{ij}\|_1/\pi$ costs at most $\pi\|\nabla V_{ij}\|_1/L$. Indeed averaging the argument over one period moves the envelope by at most $\pi/L$, as in the proof of \eqref{tilepair} below. This bound holds for every constant phase.
+
+Drop the separate diagonal norms. In \eqref{gauss} the finite-$r$ quotient is at least $\sqrt{2\tanh r\,|\sin\theta|}$. Using $\E(F)\le12M$, $\tanh r=9999/10001$ and \eqref{twelve}, we get
+\[
+ \frac{\W(F)}{144M^2}>
+   1.0006\left(\frac{9999}{10001}\right)^2
+                  -\frac{80000+32000\pi}{10^{10}}>1.00017 .
+\]
+Here we used $(\tanh r)^{3/2}\ge(\tanh r)^2$. In particular the vector is nonzero.
+\end{proof}
+
+\section{Compactness above the splitting threshold}
+
+For a vector $F$ with any separable auxiliary space put $A_F(z)=\langle\bar z|F\rangle$ and $a_F(z)=\|A_F(z)\|$. Thus $\int a_F\dm=2^d\E(F)$ and $\int a_F^2\dm=\|F\|_2^2$. We need a uniform version of \eqref{mean}. The corresponding coefficient after \eqref{bilinear} is
+\[
+                     \lambda_d=\frac{2^{1+d/2}}{\pi},\qquad\lambda_1<1.
+\]
+
+For a sum of many packets we can keep track of the average over pairs. Define
+\begin{equation}\label{ensemble}
+ \Lambda_d=\frac2\pi\,\sup_{(f_1,\ldots,f_m)}
+       \frac{\sum_{i,j}\|W_{f_i,f_j}\|_1}{(\sum_i \E(f_i))^2}
+       \le\lambda_d ,
+\end{equation}
+where the supremum ranges over finite families of nonzero scalar vectors of finite $\E$, of arbitrary length. The bound with $\Lambda_d$ also applies to countable families of auxiliary vectors with summable $\E$. Indeed, summing over the auxiliary coordinate $k$ first bounds the numerator times $2/\pi$ by
+\[
+       \Lambda_d\sum_k\Big(\sum_i\E(f_{i,k})\Big)^2
+                   \le\Lambda_d\Big(\sum_i\E(F_i)\Big)^2
+\]
+by the triangle inequality in $\ell^2$ and the estimate following Proposition~\ref{cross}. Countable sums follow by monotone limits.
+
+\begin{proposition}\label{escape}
+Fix $\lambda>\Lambda_d$. There is a finite $B_\lambda$, independent of the auxiliary space, such that
+\begin{equation}\label{vanish}
+          \W(F)\le \lambda\E(F)^2+B_\lambda\|F\|_2^2 .
+\end{equation}
+If $F$ is fixed, $\E(H_n)$ is bounded and $a_{H_n}\to0$ locally uniformly, then
+\begin{equation}\label{split}
+ \limsup_n \|\re W_{F,H_n}\|_1
+           \le\lambda_d \E(F)\limsup_n\E(H_n).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We first give a decomposition that loses arbitrarily little in $\E$. Tile $\R^{2d}$ by cubes $S_j$ of side $l$ with centers $c_j$, using a common shift of the grid. Set
+\[
+ F_j=\int_{S_j}\ket{\bar u}\otimes A_F(u)\dm(u),\qquad
+ m_j=\int_{S_j}a_F\dm .
+\]
+The series sums to $F$ in Hilbert norm and in $\E$, since $\E(F_j)\le m_j$ and the coherent resolution gives the sum. In addition,
+\begin{equation}\label{tile}
+        \sum_j \E(F_j)\le (1+C/l)\E(F)
+\end{equation}
+for a suitable shift. Indeed at $z\in S_i$ the sum of the amplitude norms is bounded by $a_F(z)+2\sum_{j\ne i} a_{F_j}(z)$. The contribution of $u$ to the latter sum before the factor two is at most $a_F(u)e^{-|z-u|^2/2}$ when $u,z$ are in different cubes, and zero otherwise. For a uniformly shifted grid the probability of separation is at most $\sqrt{2d}|z-u|/l$. Integrating and averaging proves \eqref{tile} with $C$ depending only on $d$.
+
+For $i\ne j$, remove the translations $c_i,c_j$ as in \eqref{translate}. The remaining envelope $V=W_{T_{-c_i}F_i,T_{-c_j}F_j}$ obeys
+\[
+              \|\nabla V\|_1\le C(1+l)m_i m_j .
+\]
+In fact, \eqref{translate} expresses the symbol of two coherent vectors in the centered cubes as a translated $G_{1/2}$ times a character of frequency at most $Cl$. Its gradient has the stated bound before multiplying by $m_i m_j$. Integration of the two coefficient norms proves the claim. This calculation justifies the estimate also for auxiliary vectors.
+
+Translate the argument of the oscillatory integral along the direction of its frequency by a length from $0$ to $2\pi/(2|c_i-c_j|)$. Replacing the translated envelope by the original costs at most this length times $\|\nabla V\|_1$. Averaging the phase over a full period gives
+\begin{equation}\label{tilepair}
+ \|\re W_{F_i,F_j}\|_1\le
+ \frac2\pi\|W_{F_i,F_j}\|_1+
+ \frac{C(1+l)}{|c_i-c_j|}m_i m_j .
+\end{equation}
+The same bound holds for any two coherently synthesized pieces supported in cubes of the indicated size, with the $m$'s denoting the $L^1$ masses of their coefficients.
+
+Sum over ordered pairs and use \eqref{ensemble} on the first term. For those with $|c_i-c_j|>R$ the sum is at most
+\[
+      \big(\Lambda_d(1+C/l)^2+2^{2d}C(1+l)/R\big)\E(F)^2 .
+\]
+First choose $l$, then $R$, to make the coefficient smaller than $\lambda$. Each index has a bounded number of remaining neighbors, depending on $l,R$. For these pairs use $2^{d/2}m_i m_j$, the inequality $2m_i m_j\le m_i^2+m_j^2$, and
+\[
+            \sum_j m_j^2\le (l^2/\pi)^d\|F\|_2^2 .
+\]
+This proves \eqref{vanish}. The use of real parts is justified by summing each ordered pair and its reverse, including the real diagonal terms.
+
+For \eqref{split}, approximate $F$ in $\E$ by a single coherent integral over a fixed bounded cube. Partition $H_n$ with a shift satisfying \eqref{tile} for each $n$. At any fixed distance from the center of the first cube, the total nearby coefficient mass tends to zero, uniformly in these shifts. On the remaining pairs apply \eqref{tilepair} with the larger of the two side lengths and then bound its first term by $\lambda_d$ times the two $\E$ norms using \eqref{bilinear}. Take the upper limit in $n$, then send the separation threshold to infinity, then $l$ to infinity. Finally remove the initial approximation by \eqref{bilinear}.
+\end{proof}
+
+\begin{corollary}\label{optimal}
+The infimum of coefficients $\lambda$ in \eqref{vanish} is $\Lambda_d$, even when tested only on scalar vectors.
+\end{corollary}
+
+\begin{proof}
+Fix a family in \eqref{ensemble} normalized by $\sum_i\E(f_i)=1$. Make $N$ copies of each $f_i/N$ at distinct centers satisfying Lemma~\ref{packing}, for example successive powers of three on a line. Let the separation tend to infinity. Then $\E\to1$ and the squared Hilbert norm tends to $N^{-1}\sum_i\|f_i\|_2^2$ by weak orthogonality of distant displacements. The latter follows first on finite sums of coherent states, then by density. By \eqref{WL} the limit of $\W$ is
+\[
+ \frac{2}{\pi}\sum_{i,j}\|W_{f_i,f_j}\|_1
+             +\frac{1-2/\pi}{N}\sum_i\W(f_i).
+\]
+The correction counts exactly the pairs that are a copy paired with itself. Letting $N$ grow and then taking families approaching the supremum gives scalar vectors $v_n$ with $\E(v_n)=1$, $\|v_n\|_2\to0$ and $\W(v_n)\to\Lambda_d$. This proves optimality.
+\end{proof}
+
+\begin{corollary}\label{compact}
+If $C_d>\lambda_d$, the supremum is attained by a pure vector, with compactness as in Theorem~\ref{one}. In all dimensions $C_d<2^{d/2}$.
+\end{corollary}
+
+\begin{proof}
+Take a scalar maximizing sequence $f_n$ with $\E(f_n)=1$. Suppose $C_d>\lambda_d$. Taking $\lambda$ strictly between the two in \eqref{vanish} bounds $\|f_n\|_2$ away from zero. Also
+$\|f_n\|_2^2\le2^d\sup a_{f_n}$. Displace to obtain a nonzero coherent amplitude bounded away from zero at the origin. A subsequence converges weakly in Hilbert space to $f\ne0$, since $\|f_n\|_2\le1$. The coherent amplitudes converge uniformly on compact sets by norm continuity of the coherent vectors. Fatou gives $0<x:=\E(f)\le1$.
+
+Put $h_n=f_n-f$. Dominated convergence applied to $a_{f_n}-a_{h_n}$, bounded in modulus by $a_f$, gives $\E(h_n)\to1-x$. Expanding the symbol and using \eqref{split} yields
+\[
+         C_d\le C_d x^2+C_d(1-x)^2+2\lambda_d x(1-x).
+\]
+Since $\lambda_d<C_d$, this forces $x=1$. Thus $\E(h_n)\to0$, and \eqref{bilinear} gives convergence of the Wigner functions in $L^1$. Strictness in Proposition~\ref{cross} applied to $f,f$ proves $C_d<2^{d/2}$. When $C_d\le\lambda_d$ the strict bound follows immediately. The exponential rate now follows from the two-packet lower bound.
+\end{proof}
+
+\section{A scalar estimate for holomorphic perturbations}
+
+Return to $d$ modes. Write $d\mu=G_2\dm$ and
+\[
+ p(a)=\frac{a^2}{1+a},\qquad
+ J(w)=|1+w|-1-\re w-(-1-2\re w)_+ .
+\]
+The first three terms give the nonlinear cost of adding an amplitude $w$ to the vacuum. The last term charges for the negative part of its interference with the vacuum. Near zero,
+\[
+            J(w)=\tfrac12(\im w)^2+O(|w|^3).
+\]
+This expansion alone gives no control over the integral even when the perturbation is small on every compact set. For example $J(-1)=-1$. The following lemma supplies control in the tail. Throughout this section $\Delta$ denotes the ordinary real Laplacian in the indicated dimension.
+
+\begin{lemma}\label{tail}
+Let $h_n$ be scalar entire functions on $\C^d$, and $\epsilon_n>0$ tend to zero. Suppose that $h_n/\sqrt{\epsilon_n}\to h$ locally uniformly and
+\[
+     \epsilon_n^{-1}\int p(|h_n|)\dd\mu\ \longrightarrow\alpha<\infty .
+\]
+Then $s:=\int |h|^2\dd\mu\le\alpha$ and
+\begin{equation}\label{taillower}
+ \liminf_n\frac1{\epsilon_n}\int J(h_n)\dd\mu
+     \ \ge\ \frac12\int(\im h)^2\dd\mu+\frac{\alpha-s}{16000}.
+\end{equation}
+\end{lemma}
+
+The term $\alpha-s$ measures the cost that has escaped every fixed ball. To obtain it we use the distances to the two points $0,-1$ in the complex plane.
+
+\head{Cancellation at the sign change.}
+For $w=x+iy$ put $a=|w|$, $b=|1+w|$ and $A=1-|b-a|$. The sign change of $1+2x$ is exactly the line $a=b$. Away from $0,-1$ and this line we have
+\[
+          \Delta J=\frac1b,\qquad \Delta A=\frac{|a-b|}{ab},
+          \qquad \Delta J-a\Delta A=\frac{A}{b}.
+\]
+The cusps have precisely the matching size. Indeed,
+\begin{equation}\label{cusps}
+   J-aA=(b-a)-\tfrac12-\tfrac12(b-a)|b-a| .
+\end{equation}
+This identity removes the line singularity when we integrate by parts. The ratio $A/b$ is small near the real axis. We adjust $A$ near the origin and in the angular variable to obtain a uniform remainder.
+
+\begin{lemma}\label{barrier}
+For $a>0$ put $t=x/a$, $\chi(a)=(1-2a)_+^3$ and
+\[
+ U(w)=A-\frac{(a-x)\chi(a)}{100}
+            +\frac1{4000}\frac{a}{1+a}\,t^2,\qquad U(0)=0.
+\]
+Then $0\le U\le3\min(a,1)$. For $c=1/16000$ and $f=J-cp(a)$ we have
+\begin{equation}\label{lap}
+                      \Delta f\ \ge\ a\Delta U
+\end{equation}
+off $0,-1$ and the line $a=b$. The function $f-aU$ is locally $C^{1,1}$ on the whole plane.
+\end{lemma}
+
+\begin{proof}
+If $a\le1/2$ then $b\ge a$ and
+\[
+        A=\frac{2(a-x)}{1+a+b}\ge\frac23(a-x),\qquad
+        A/b\ge\frac49(a-x)
+\]
+where $b>0$. Together with $0\le A\le\min(2a,1)$ these give the bounds on $U$.
+
+In polar coordinates, the two corrections before their coefficients satisfy
+\begin{align*}
+ a\Delta((a-x)\chi)&=\chi+(a-x)(3\chi'+a\chi''),\\
+ a\Delta\left(\frac{a}{1+a}t^2\right)
+   &=\frac{1-a}{(1+a)^3}t^2+\frac{2-4t^2}{1+a}
+      \le\frac{2-3t^2}{1+a}.
+\end{align*}
+The bracket $3\chi'+a\chi''$ is at least $-18$ on the support of $\chi$ and vanishes outside. Half of $A/b$ pays for its negative contribution. Consequently
+\[
+    \Delta J-a\Delta U\ \ge\
+      \frac{A}{2b}+\frac{\chi}{100}-\frac{2-3t^2}{4000(1+a)} .
+\]
+If $a\le1/4$, then $\chi\ge1/8$. For $a\ge1/4$, use
+\[
+    (1-(a-b)^2)(b+a+t)=2a(1-t^2),\qquad b\le 1+a.
+\]
+Since $1-(a-b)^2\le2A$ and $b+a+t\le 2(1+a)$, this gives
+\[
+       \frac A{2b}\ge\frac{a(1-t^2)}{4(1+a)^2}
+                     \ge\frac{1-t^2}{20(1+a)} .
+\]
+In both ranges $\Delta J-a\Delta U\ge1/(4000(1+a))$, and
+$\Delta p(a)=(a^2+3a+4)/(1+a)^3\le4/(1+a)$.
+
+Finally, the derivative of $u-\tfrac12-\tfrac12u|u|$ vanishes at $u=\pm1$. Thus \eqref{cusps} has locally Lipschitz first derivatives even at the two foci. Indeed near either focus the nonsmooth distance has second derivatives $O(1/r)$ at distance $r$, multiplied in this composition by $O(r)$. The terms $a(a-x)\chi$, $x^2/(1+a)$ and $p(a)$ are also locally $C^{1,1}$, as is seen by differentiating away from zero. Their gradients are $O(a)$ there.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{tail}]
+We first derive, for an entire scalar $H$ of finite $\int p(|H|)\dd\mu$ and $B\ge1$,
+\begin{equation}\label{ibp}
+ \int f(H)\Delta\kappa_B\dm\ \ge\
+       -\frac{36d}{B}\int p(|H|)\dd\mu,\qquad
+              \kappa_B(z)=\frac{G_2(z)}{B+|z|^2}.
+\end{equation}
+Write $r=|H|$, $V=U(H)$. For the moment take a nonnegative smooth compactly supported weight $k$. Off the exceptional sets, the chain rule for holomorphic $H$ multiplies both Laplacians in \eqref{lap} by $\sum_j|\partial H/\partial z_j|^2$. Therefore
+\[
+       \Delta(f(H)-rV)\ge-2\nabla r\cdot\nabla V-V\Delta r
+\]
+almost everywhere. The exceptional preimages have measure zero for nonconstant $H$, by real analyticity. For constant $H$ the ensuing integral estimate is immediate. The left side is the weak Laplacian of a locally $C^{1,1}$ function. Also $r,V$ are locally Lipschitz, $\Delta r$ is a nonnegative measure by subharmonicity, and $V=0$ where $r=0$. Multiplication by $V$ removes any singular part of $\Delta r$ there. Integration by parts gives
+\begin{align*}
+ \int f(H)\Delta k\dm
+ &\ge \int \big(rV\Delta k-2k\nabla r\cdot\nabla V-kV\Delta r\big)\dm\\
+ &=\int V\big(r\Delta k+2\nabla k\cdot\nabla r+k\Delta r\big)\dm .
+\end{align*}
+The measure terms here may equivalently be read by testing $\Delta r$ against $kV$, using smooth approximation of this Lipschitz test in the uniform and local Sobolev norms. Where $r>0$ we have $\Delta r=|\nabla r|^2/r$ because $\log r$ is pluriharmonic. Completing a square gives the lower bound
+\[
+                   \int_{\{k>0\}} Vr k\,\Delta\log k\dm .
+\]
+
+Use $k=\kappa_B\zeta(z/R)^2$, where $\zeta$ is smooth, supported on the ball of radius two, positive there in the interior and equal to one on the unit ball. The contribution to the lower bound from the cutoff is controlled by $C R^{-2}\int Vr\kappa_B\dm$ since $\zeta^2\Delta\log\zeta=\zeta\Delta\zeta-|\nabla\zeta|^2$. Now $Vr\le6p(r)$ and $|f(H)|\le 13p(r)$ by the Taylor bound for $r\le1/2$ and linear growth elsewhere. Hence we can let $R\to\infty$ by dominated convergence. As $\Delta\log\kappa_B\ge-2d-4d/B$, we obtain \eqref{ibp}.
+
+By Fatou, $s\le\alpha$. Set $q_B=1-\Delta\kappa_B/G_2$. Differentiating the radial weight shows that $q_B$ is uniformly bounded for $B\ge1$ at fixed $d$, tends to zero at spatial infinity for fixed $B$, and tends to one pointwise as $B\to\infty$. For example, with $u=|z|^2$,
+\[
+ \frac{\Delta\kappa_B}{G_2}
+ =\frac{u-2d}{B+u}+\frac{4u-4d}{(B+u)^2}+
+       \frac{8u}{(B+u)^3}.
+\]
+It follows by local convergence and the uniform integrated cost bound that
+\[
+ \frac1{\epsilon_n}\int q_B f(h_n)\dd\mu
+ \longrightarrow\int q_B\big(\tfrac12(\im h)^2-c|h|^2\big)\dd\mu.
+\]
+The complementary integral has lower limit at least $-36d\alpha/B$ after division by $\epsilon_n$, by \eqref{ibp}. Let $B\to\infty$ and restore $cp$ to obtain \eqref{taillower}.
+\end{proof}
+
+\section{Uniform stability at small integrated amplitude}
+
+In the Bargmann representation a vector, possibly with an auxiliary space, is an entire function $F$ with coherent amplitude $e^{-|z|^2/2}F(z)$. In the number basis the monomial corresponding to a multi-index $\nu$ is $z^\nu/\sqrt{\nu!}$. Thus
+\[
+ \|F\|_2^2=\int\|F\|^2\dd\gamma,\qquad
+ \E(F)=\int\|F\|\dd\mu,\qquad d\gamma=G_1\dm.
+\]
+In this section we consider
+\begin{equation}\label{centered}
+ F=e_0+H,\quad H=h e_0+k,\quad k\perp e_0,\qquad
+ H(0)=0,\quad h'(0)=0,
+\end{equation}
+where $e_0$ is a constant unit vector in the auxiliary space. The vanishing first derivative is imposed only on the scalar component $h$. Put
+\[
+    P=\int p(\|H\|)\dd\mu,\quad M=\|H\|_2^2,\quad D=\E(F)-1 .
+\]
+We have $\|F\|_2^2=1+M$. The mean of $h$ under $\mu$ vanishes by circular symmetry. In particular
+\begin{equation}\label{budget}
+ 0\le D=\int(\|e_0+H\|-1-\re h)\dd\mu\le6P.
+\end{equation}
+Indeed if $u=\|H\|\le1/2$ rationalization bounds the integrand by $u^2$, and for $u>1/2$ the bound $2u$ suffices.
+
+\begin{proposition}\label{stability}
+For each fixed $d$, all functions satisfying \eqref{centered} with sufficiently small $P$ satisfy
+\begin{equation}\label{absolute}
+ \E(F)^2-\W(F)\ge P/16000
+       \ge \big(\E(F)^2-\|F\|_2^2\big)/250000.
+\end{equation}
+The smallness threshold is uniform in the auxiliary Hilbert space.
+\end{proposition}
+
+\begin{proof}
+Consider a sequence with $P_n\downarrow0$ and $P_n>0$. We may start on a subsequence achieving the lower limit of the first gap divided by $P_n$. We give the compactness step explicitly since the rank of the state may be unbounded.
+
+\head{The normalized perturbations.}
+Set $L_n=H_n/\sqrt{P_n}$. On the set $\|H_n\|\le1$ we have $\|H_n\|^2\le2p(\|H_n\|)$, while on its complement $\|H_n\|\le2p(\|H_n\|)$. For any measurable $B$,
+\begin{equation}\label{tight}
+          \int_B\|L_n\|\dd\mu
+                 \le\sqrt{2\mu(B)}+2\sqrt{P_n}.
+\end{equation}
+In particular the Hilbert norms $\|L_n\|_2$ are bounded by their $\E$ norms. By isometries of the auxiliary coefficient spans, keeping $e_0$ fixed, place the first $j$ coefficient vectors of the perpendicular part in the span of $e_1,\ldots,e_j$ for each $j$. This is Gram--Schmidt in a fixed order of nondecreasing degree, and changes none of the symbols or norms. A diagonal subsequence now converges coefficientwise. Cauchy--Schwarz and uniform convergence of the series for $e^{|z|^2}$ on compact sets give locally uniform convergence to $L=h_* e_0+k_*$. By \eqref{tight} the convergence also holds in $\E$, hence in Hilbert norm.
+
+Pass to a further subsequence on which
+\[
+ \frac{\int p(|h_n|)\dd\mu}{P_n}\to\alpha,\qquad
+ s=\int|h_*|^2\dd\mu,\qquad t=\int\|k_*\|^2\dd\mu .
+\]
+Fatou applied to the scalar cost and to the nonnegative difference of the two costs gives $s\le\alpha$ and $t\le1-\alpha$. Since a degree-$m$ monomial has squared norm under $\mu$ equal to $2^m$ times its squared norm under $\gamma$, orthogonality and \eqref{centered} imply
+\begin{equation}\label{spectral}
+                 \frac{M_n}{P_n}\longrightarrow\|L\|_2^2
+                                 \le \frac{s}{4}+\frac t2 .
+\end{equation}
+
+\head{The negative part of the symbol.}
+Define a signed function $S_H$ by $W_H(z)=G_{1/2}(z)S_H(2z)$. The substitution $v=2z$ sends $G_{1/2}\dm$ to $\mu$. Parity on the vacuum gives $W_{h,0}(z)=G_{1/2}(z)h(2z)$, where the second vector here denotes the vacuum. Hence
+\begin{equation}\label{negpart}
+ \W(F)=1+M+2\int(-1-2\re h-S_H)_+\dd\mu .
+\end{equation}
+Since $S_{H_n}/P_n=S_{L_n}$ converges in $L^1(\mu)$ to $S_L$ by \eqref{bilinear}, omitting $S_{H_n}$ in the last integral costs $o(P_n)$. In detail, the absolute difference of the integrands divided by $P_n$ is bounded by $|S_{L_n}|$. On a fixed ball both positive parts eventually vanish, since $h_n\to0$ locally uniformly and $|W_{H_n}|\le2^d M_n$. The $L^1$ tails of the majorants are uniformly small.
+
+\head{Combining the costs.}
+Writing $u=\|H\|$, we have
+\[
+ \|e_0+H\|-|1+h|
+       \ge\frac{u^2-|h|^2}{2(1+u)}
+       \ge\frac12\big(p(u)-p(|h|)\big).
+\]
+The first step follows by multiplying the difference by the sum. Consequently
+\[
+ D-\int(-1-2\re h)_+\dd\mu
+        \ge\int J(h)\dd\mu+\frac12\left(P-\int p(|h|)\dd\mu\right).
+\]
+Apply Lemma~\ref{tail} with $\epsilon_n=P_n$. Since $h_*(0)=0$, the integral of $h_*^2$ vanishes by circular symmetry, so $\int(\im h_*)^2\dd\mu=s/2$. Combining with \eqref{spectral} and \eqref{negpart}, and dropping $D_n^2\ge0$, yields
+\begin{align*}
+ \liminf_n\frac{\E(F_n)^2-\W(F_n)}{P_n}
+  &\ge 2\left(\frac s4+\frac{\alpha-s}{16000}\right)
+               +1-\alpha-\frac s4-\frac t2\\
+  &\ge \frac1{8000}.
+\end{align*}
+Indeed $1=s+(\alpha-s)+(1-\alpha)$ and $t\le1-\alpha$. The first inequality of \eqref{absolute} follows by contradiction. For $P\le1/36$ we have $\E(F)^2-\|F\|_2^2\le 12P+36P^2\le13P$ by \eqref{budget}, which gives the second. For $P=0$ the claim holds directly.
+\end{proof}
+
+\section{From coherent amplitude to trace distance}
+
+\begin{proof}[Completion of the proofs of Theorems \ref{one} and \ref{many}]
+For a state of trace one put $m=\max Q_\rho$. The maximum exists since coherent amplitudes are continuous and vanish at infinity, first for finite number-state sums and then by uniform approximation. The same argument works for a purification. If $\D(\rho)\to0$, then $m\to1$ by testing the trace-norm difference against a coherent projector. If $\E(\rho)\to1$, the same follows from the quantitative Wehrl inequality.
+
+Translate a maximizing point to zero, choose a purification and divide its vector by $\sqrt m$. In Bargmann form its value at zero is a unit vector $e_0$. The first derivatives of $e^{-|z|^2}\|F(z)\|^2$ vanish there. Taking both real derivatives in each coordinate gives $h'(0)=0$. We are thus in \eqref{centered}, with
+\[
+            1+M=1/m,\qquad \E(F)=\E(\rho)/\sqrt m,\qquad
+            \W(F)=\W(\rho)/m .
+\]
+As $m\to1$ we have $M\to0$, so $\|H(z)\|\le e^{|z|^2/2}\sqrt M$ goes to zero locally uniformly. With $R=\E(H)$, the triangle and reverse triangle inequalities give
+\[
+          0\le 1+R-\E(F)
+             \le2\int\min(1,\|H\|)\dd\mu=o(1).
+\]
+If $\E(\rho)\to1$ then $R\to0$ and hence $P\le R\to0$. Proposition~\ref{stability} gives the claimed estimate after multiplication by $m$.
+
+Now suppose $\Lambda_d<1$, as holds in one mode. Suppose that \eqref{local} fails for every choice of $\eta,\delta>0$. Choose noncoherent states with $\D\to0$ for which
+\[
+          \limsup\frac{\E(F)^2-\W(F)}{\E(F)^2-\|F\|_2^2}\le0 .
+\]
+The denominator is positive. A subsequence with $R\to0$ is excluded by Proposition~\ref{stability}, so $R$ is bounded away from zero. From the linear cross term with the vacuum and \eqref{vanish} with $\Lambda_d<\lambda<1$ we obtain
+\[
+             \W(F)\le1+2R+\lambda R^2+B_\lambda M.
+\]
+But $\E(F)=1+R-o(1)$, so the numerator is at least $(1-\lambda)R^2-o(1)(1+R)$, while the denominator is at most $2R+R^2$. The ratio has positive lower limit, even if $R$ is unbounded. This contradiction proves Theorem~\ref{one}, in view of Corollary~\ref{compact}. The universal bounds and the example already proved complete Theorem~\ref{many}.
+\end{proof}
+
+\Needspace{11\baselineskip}
+The transition in trace norm admits an exact variational description, including in two modes where the comparison with one is open.
+
+\begin{corollary}\label{limit}
+In every fixed dimension,
+\[
+ \lim_{\eta\downarrow0}\ \sup_{\substack{\Tr\rho=1\\ \D(\rho)<\eta}}
+              \frac{\W(\rho)}{\E(\rho)^2}=\max(1,\Lambda_d).
+\]
+The strengthened local estimate \eqref{local} holds on some trace-norm neighborhood of coherent states for some $\delta>0$ if and only if $\Lambda_d<1$.
+\end{corollary}
+
+\begin{proof}
+The preceding upper estimate for $\W(F)$ holds with every $\lambda>\Lambda_d$, whether or not $\lambda<1$. Comparing it with $\E(F)=1+R-o(1)$ proves the upper bound by $\max(1,\lambda)$ along every sequence with $\D\to0$. Let $\lambda$ decrease to $\Lambda_d$.
+
+The vacuum realizes one. For the other lower bound use the scalar vectors $v_n$ from Corollary~\ref{optimal}. Set $b_n=\|v_n\|_2^{-1/2}$ and $G_n=\ket0+b_n v_n$. They converge in Hilbert norm to the vacuum. The triangle inequality gives $\E(G_n)=b_n+O(1)$, while \eqref{bilinear} gives $\W(G_n)=b_n^2\W(v_n)+O(b_n+1)$. After normalization the ratio tends to $\Lambda_d$ and $\E$ tends to infinity. Thus \eqref{local} forces $\Lambda_d\le1-\delta$. Sufficiency was proved above.
+\end{proof}
+
+\head{Formal verification.}
+The accompanying Lean files verify the angular sum in \eqref{twelve}, the final finite margin in Proposition~\ref{explicit}, the scalar inequalities in Lemma~\ref{barrier} after the two Laplacians have been calculated, and the algebraic estimates combining the local costs. They also check $\lambda_1<0.91$ and the inequality excluding a split maximizing sequence in dimension one. The phase-space identities, differential calculations, compactness arguments and passages to limits are proved in the text.
+
+\section*{Acknowledgment}
+Astra, an OpenAI AI assistant, identified the local and multimode questions in Gagatsos's paper, developed the proofs and counterexamples, checked the literature, and prepared the manuscript and its verification files.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{FNT}
+R.~L.~Frank, F.~Nicola and P.~Tilli,
+\emph{The generalized Wehrl entropy bound in quantitative form},
+\href{https://arxiv.org/abs/2307.14089v3}{arXiv:2307.14089v3} (2023),
+Theorem 3 and Remark 12.
+
+\bibitem{G}
+C.~N.~Gagatsos,
+\emph{Wigner negativity costs phase-space area. A conjectured refinement of the Lieb--Solovej inequality at Rényi order one half},
+\href{https://arxiv.org/abs/2611.30969v1}{arXiv:2611.30969v1} (2026).
+
+\bibitem{N}
+Z.~Nie, \href{https://ghoulrabbit.github.io/renyi-order-window/paper.pdf}{\emph{The exact Rényi-order window for phase-invariant light}}, preprint (2026).
+
+\bibitem{O}
+oo research, \href{https://research.shunyaekam.com/papers/sparse-fock-coherence/}{\emph{Heterodyne bounds on Wigner negativity for sparse photon-number superpositions}}, manuscript (26 November 2026).
+
+\bibitem{F19}
+Open Quantum Problems, \href{https://openquantumproblems.com/p/F19}{\emph{F19. Sharp refinement of the Lieb--Solovej bound by Wigner negativity at Rényi order $1/2$}}, problem register (2026).
+
+\bibitem{S}
+S.~Senge, \emph{LAIF. Autoresearch for the Rest of Us},
+\href{https://arxiv.org/abs/2612.01141}{arXiv:2612.01141} (2026).
+See also the \href{https://github.com/ssenge/LAIF/tree/main/laif/phase-space-negativity-local-maximality}{finite-truncation argument}, Theorems 1 and 2.
+
+\bibitem{VC}
+Z.~Van Herstraeten and N.~J.~Cerf,
+\emph{Wigner entropy conjecture and the interference formula in quantum phase space},
+\href{https://arxiv.org/abs/2411.05562v2}{arXiv:2411.05562v2} (2026).
+
+\bibitem{W}
+X.~Wang, \href{https://github.com/vexpaer/f19-wigner-phase-area}{\emph{A sharp Wigner--Husimi inequality for phase-invariant bosonic states}}, manuscript (2026).
+\end{thebibliography}
+\end{document}

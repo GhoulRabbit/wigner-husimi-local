@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Cite the version of the preprint used in your work."
+title: "Wigner negativity near coherent states and a three-mode counterexample"
+type: software
+authors:
+  - family-names: Nie
+    given-names: Zirun
+    affiliation: "Qiuzhen College, Tsinghua University"
+version: "1.0"
+date-released: "2026-12-17"
+repository-code: "https://github.com/GhoulRabbit/wigner-husimi-local"
+url: "https://ghoulrabbit.github.io/wigner-husimi-local/"
+preferred-citation:
+  type: report
+  title: "Wigner negativity near coherent states and a three-mode counterexample"
+  authors:
+    - family-names: Nie
+      given-names: Zirun
+  year: 2026
+  month: 12
+  version: "1.0"
+  url: "https://github.com/GhoulRabbit/wigner-husimi-local/tree/v1.0"
