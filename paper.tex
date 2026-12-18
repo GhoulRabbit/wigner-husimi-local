@@ -1,16 +1,10 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\widowpenalty=10000
-\clubpenalty=10000
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -35,15 +29,20 @@
 \newcommand{\trn}[1]{\|#1\|_{\rm tr}}
 \newcommand{\dist}{\operatorname{dist}}
 \hypersetup{pdftitle={Wigner negativity near coherent states and a three-mode counterexample},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Wigner negativity near coherent states\\
-and a three-mode counterexample\par}
-\vspace{5pt}{\large Zirun Nie\par}
-Qiuzhen College, Tsinghua University\par
-17 December 2026 \quad Version 1.0
+{\fontsize{19bp}{23bp}\selectfont\bfseries Wigner negativity near coherent states\\ and a three-mode counterexample\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 17 December 2026
 \end{center}
-\section*{Abstract}
+\noindent\textbf{Abstract.}
 Gagatsos asked whether the excess of the order-$1/2$ Husimi entropy over its coherent value bounds Wigner logarithmic negativity. We prove a strengthened inequality in a trace-norm neighborhood of all one-mode coherent states, uniformly over mixed states and without an energy constraint. Globally, the optimal one-mode factor is attained and lies in $[1,\sqrt2)$. The conjecture is that it equals one. In three or more modes the proposed inequality fails even for pure states arbitrarily close to the vacuum in trace norm. At sufficiently small excess entropy the inequality holds in each fixed dimension. The optimal factor grows at exponential rate $\sqrt2$ per mode. The proof separates two effects. A scalar inequality for holomorphic functions controls small perturbations that grow in the Gaussian tail. For distant wave packets the real part of a cross-Wigner distribution costs a factor $2/\pi$. In one mode this outweighs the loss in a sharp bilinear estimate. In three modes twelve directions of squeezing reverse the balance.
 
 \section{Two ways of approaching the vacuum}
