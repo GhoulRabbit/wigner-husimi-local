@@ -26,4 +26,4 @@ Gagatsos 猜想，单模量子态的维格纳对数负性至多等于其 Husimi 
 
 Zirun Nie (2026). *Wigner negativity near coherent states and a three-mode counterexample*. Version 1.0. https://github.com/GhoulRabbit/wigner-husimi-local/tree/v1.0
 
-Astra, an OpenAI AI assistant, identified the questions, developed and checked the arguments, and prepared the paper and verification files.
+Astra, an AI assistant from OpenAI, identified the questions, developed and checked the arguments, and prepared the paper and verification files.
