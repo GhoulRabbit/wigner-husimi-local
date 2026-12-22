@@ -45,7 +45,7 @@
 \noindent\textbf{Abstract.}
 Gagatsos asked whether the excess of the order-$1/2$ Husimi entropy over its coherent value bounds Wigner logarithmic negativity. We prove a strengthened inequality in a trace-norm neighborhood of all one-mode coherent states, uniformly over mixed states and without an energy constraint. Globally, the optimal one-mode factor is attained and lies in $[1,\sqrt2)$. The conjecture is that it equals one. In three or more modes the proposed inequality fails even for pure states arbitrarily close to the vacuum in trace norm. At sufficiently small excess entropy the inequality holds in each fixed dimension. The optimal factor grows at exponential rate $\sqrt2$ per mode. The proof separates two effects. A scalar inequality for holomorphic functions controls small perturbations that grow in the Gaussian tail. For distant wave packets the real part of a cross-Wigner distribution costs a factor $2/\pi$. In one mode this outweighs the loss in a sharp bilinear estimate. In three modes twelve directions of squeezing reverse the balance.
 
-\section{Two ways of approaching the vacuum}
+\section{Local Wigner and Husimi estimates near the vacuum}
 
 Consider a superposition of the vacuum and a distant coherent state of amplitude weight $t$. The interference lies halfway between them. Even when $t$ is small, its negative part can have mass of order $t$. A Taylor expansion at the vacuum with a fixed finite list of photon numbers misses this effect. There is a second difficulty. A vector of arbitrarily small Hilbert norm can have arbitrarily large integrated coherent amplitude. We will need to control the interference \emph{within} such a vector as well as its interference with the vacuum.
 
@@ -603,9 +603,8 @@ The vacuum realizes one. For the other lower bound use the scalar vectors $v_n$ 
 The accompanying Lean files verify the angular sum in \eqref{twelve}, the final finite margin in Proposition~\ref{explicit}, the scalar inequalities in Lemma~\ref{barrier} after the two Laplacians have been calculated, and the algebraic estimates combining the local costs. They also check $\lambda_1<0.91$ and the inequality excluding a split maximizing sequence in dimension one. The phase-space identities, differential calculations, compactness arguments and passages to limits are proved in the text.
 
 \section*{Acknowledgment}
-Astra, an OpenAI AI assistant, identified the local and multimode questions in Gagatsos's paper, developed the proofs and counterexamples, checked the literature, and prepared the manuscript and its verification files.
+Astra, an AI assistant from OpenAI, identified the local and multimode questions in Gagatsos's paper, developed the proofs and counterexamples, checked the literature, and prepared the manuscript and its verification files. \clearpage
 
-\clearpage
 \begin{thebibliography}{9}
 \bibitem{FNT}
 R.~L.~Frank, F.~Nicola and P.~Tilli,
