@@ -8,13 +8,15 @@ Zirun Nie · Qiuzhen College, Tsinghua University · 17 December 2026 · Version
 
 **Does the Wigner negativity bound extend to several modes?** It fails from three modes onward. Proposition 3.2 gives a finite superposition of twelve squeezed packets with ratio strictly greater than 1.00017. Theorem 1.2 constructs violations arbitrarily close to the vacuum in trace norm. At small excess Husimi entropy the strengthened bound holds in every fixed dimension.
 
+**Lean 4.37.1.** [`lean-v4.37.1`](https://github.com/GhoulRabbit/wigner-husimi-local/tree/lean-v4.37.1) fixes the proof files and toolchain for this check. See [build instructions](lean/README.md) and the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/wigner-husimi-local/tree/2388c95095a6b09f942d5648fa351491533f6113). The manuscript remains at version 1.0. Its statements and the scope of the formalization are unchanged.
+
 ## Problem and normalization
 
 These results address [Gagatsos, Conjecture 1, questions (i) and (iii)](https://arxiv.org/abs/2611.30969) and [Open Quantum Problems F19](https://openquantumproblems.com/p/F19). For physical Wigner and Husimi densities with respect to all real quadratures, let W be the L¹ norm of the Wigner function and E the integral of the square root of the Husimi density divided by (8π)^(d/2). The proposed inequality is W ≤ E². In one mode we prove W − 1 ≤ (1 − δ)(E² − 1) near the coherent states, for some δ > 0. The optimal factor C_d in W ≤ C_d E² satisfies 2^(d/2)/π ≤ C_d < 2^(d/2).
 
 ## Verification
 
-[Lean](lean/README.md) checks 18 statements, including the angular sum, finite margin and scalar inequalities for the holomorphic estimate. The analytic proofs are in the [paper](paper.pdf). See the [clean build record](lean/verification.txt).
+[Lean](lean/README.md) checks 18 statements, including the angular sum, finite margin and scalar inequalities for the holomorphic estimate. The analytic proofs are in the [paper](paper.pdf). See the [clean build record](lean/verification-4.37.1.json).
 
 Run `python checks.py` with Python 3.10 or later to reproduce [exact arithmetic checks](checks.txt). There are no package dependencies. The 7,214 rational triangles test formulas also treated symbolically in Lean.
 

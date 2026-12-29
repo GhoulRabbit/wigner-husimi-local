@@ -11,7 +11,7 @@ theorem angular_bound {a t : ℝ} (ha : 0 ≤ a) :
   unfold angular
   calc
     _ ≤ 1/(1+a)*t^2 + (2-4*t^2)/(1+a) :=
-      add_le_add_right (mul_le_mul_of_nonneg_right h (sq_nonneg t)) _
+      add_le_add_left (mul_le_mul_of_nonneg_right h (sq_nonneg t)) _
     _ = _ := by ring
 
 theorem cutoff_range {a : ℝ} (ha : 0 ≤ a) :
@@ -43,7 +43,7 @@ theorem barrier_bounds {a b t : ℝ} (ha : 0 ≤ a) (hb : 0 < b)
   · have pos : 0 ≤ a/(1+a)*t^2 := by positivity
     by_cases sm : a ≤ 1/2
     · linarith [(inner ha hb lt ut he sm).1,mul_le_of_le_one_right k cs.2.1]
-    · simp only [cutoff, if_neg sm]
+    · simp only [cutoff, ite_eq_right sm]
       linarith
   · have p := mul_nonneg k cs.1
     rcases le_total a 1 with h|h
@@ -60,7 +60,7 @@ theorem curvature_payment {a b t : ℝ} (ha : 0 ≤ a) (hb : 0 < b)
   · linarith [(inner ha hb lt ut he sm).2,
       mul_le_mul_of_nonneg_left (cutoff_range ha).2.2 k]
   · have p := div_nonneg (triangle ha hb lt ut he).2.2.2 hb.le
-    simp only [curvature, if_neg sm]
+    simp only [curvature, ite_eq_right sm]
     linarith
 
 theorem reserve {a b t : ℝ} (ha : 0 ≤ a) (hb : 0 < b)
@@ -74,7 +74,7 @@ theorem reserve {a b t : ℝ} (ha : 0 ≤ a) (hb : 0 < b)
   unfold residual
   by_cases sm : a ≤ 1/4
   · have cut : 1/8 ≤ cutoff a := by
-      rw [cutoff, if_pos (show a ≤ 1/2 by linarith)]
+      rw [cutoff, ite_eq_left (show a ≤ 1/2 by linarith)]
       have h : (1/2:ℝ) ≤ 1-2*a := by linarith
       exact le_trans (by norm_num : (1/8:ℝ) ≤ (1/2:ℝ)^3)
         (pow_le_pow_left₀ (by norm_num) h 3)
@@ -82,7 +82,7 @@ theorem reserve {a b t : ℝ} (ha : 0 ≤ a) (hb : 0 < b)
     have pos := div_nonneg (triangle ha hb lt ut he).2.2.2 hb.le
     linarith only [ang, hi, cut, cmp, pos, paid]
   · have reach := outer ha hb lt ut he (by linarith)
-    rw [show (1-t^2)/(20*(1+a)) = ((1-t^2)/(1+a))/20 by field_simp; left; ring] at reach
+    rw [show (1-t^2)/(20*(1+a)) = ((1-t^2)/(1+a))/20 by field_simp] at reach
     linarith only [ang, reach, T, (cutoff_range ha).1, cmp, paid]
 
 theorem barrier_cost {a b t : ℝ} (ha : 0 ≤ a) (hb : 0 < b)
