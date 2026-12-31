@@ -28,7 +28,7 @@
 \newcommand{\bra}[1]{\langle #1|}
 \newcommand{\trn}[1]{\|#1\|_{\rm tr}}
 \newcommand{\dist}{\operatorname{dist}}
-\hypersetup{pdftitle={Wigner negativity near coherent states and a three-mode counterexample},pdfauthor={Zirun Nie}}
+\hypersetup{pdftitle={Local stability and compactness for the Wigner–Husimi inequality},pdfauthor={Zirun Nie}}
 \setlength{\parskip}{6bp}
 \setlength{\parindent}{1.15em}
 \raggedbottom
@@ -37,13 +37,13 @@
 \AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Wigner negativity near coherent states\\ and a three-mode counterexample\par}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Local stability and compactness for the\\ Wigner--Husimi inequality\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 1.0, 17 December 2026
+\vspace{3pt}Version 1.1, 31 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
-Gagatsos asked whether the excess of the order-$1/2$ Husimi entropy over its coherent value bounds Wigner logarithmic negativity. We prove a strengthened inequality in a trace-norm neighborhood of all one-mode coherent states, uniformly over mixed states and without an energy constraint. Globally, the optimal one-mode factor is attained and lies in $[1,\sqrt2)$. The conjecture is that it equals one. In three or more modes the proposed inequality fails even for pure states arbitrarily close to the vacuum in trace norm. At sufficiently small excess entropy the inequality holds in each fixed dimension. The optimal factor grows at exponential rate $\sqrt2$ per mode. The proof separates two effects. A scalar inequality for holomorphic functions controls small perturbations that grow in the Gaussian tail. For distant wave packets the real part of a cross-Wigner distribution costs a factor $2/\pi$. In one mode this outweighs the loss in a sharp bilinear estimate. In three modes twelve directions of squeezing reverse the balance.
+We prove a strengthened form of Gagatsos's Wigner--Husimi inequality in a uniform trace-norm neighborhood of all one-mode coherent states. The estimate includes mixed states and requires no energy cutoff. We also prove that the optimal one-mode factor is attained by a pure state and that normalized pure maximizing sequences are compact modulo displacements. In each fixed number of modes we identify the trace-local supremum through an average of cross-Wigner norms and prove stability at small excess Husimi entropy. Nistal's multimode counterexample admits a further localization. For three or more modes pure violations can approach the vacuum in trace norm. The sharp global one-mode inequality remains open.
 
 \section{Local Wigner and Husimi estimates near the vacuum}
 
@@ -96,6 +96,16 @@ The local assertions are strict in \eqref{goal} away from coherent states by the
 
 Gagatsos \cite{G} proved $C_1\le2$, reduced the question to pure states and asked about local maximality and the multimode extension. These are questions (i) and (iii) in the conclusion of that paper. The one-mode problem is also listed as F19 in \cite{F19}. Senge \cite[Section 10.18.6]{S} treated finite photon-number directions and pure states on each fixed truncation. In particular, his quadratic term already exhibits the cancellation in the displacement direction. The uniformity as the truncation grows is essential here. Wang \cite{W} treated all phase-invariant states. The order interval for that class is studied in \cite{N}. For coherent superpositions in particular two-dimensional subspaces see \cite{O}. Our argument allows arbitrary off-diagonal entries.
 
+\head{Prior bounds and attribution.}
+Nistal \cite[Sections 2--5]{Nistal} proved the sharp cross-Wigner inequality, the upper bound $C_d\le 2^{d/2}$, the lower bound $C_d\ge 2^{d/2}/\pi$ and the resulting exponential rate. His normalization is $N(f)=2^d\E(f)$. His counterexample for $d\ge3$ uses twelve products of rotated squeezed Gaussians, with angles $j\pi/12$, squeezing parameter $100$ and displacements proportional to $3^j$. We use the same configuration. Our finite calculation allows arbitrary phases and displacement direction. Our trace-local result adds a vacuum component and varies both squeezing and separation. The strict upper bound $C_d<2^{d/2}$ follows from our compactness argument.
+
+For $A=\E(\rho)^2$ and $L=\W(\rho)$ in one mode, Zhang and Cui \cite[Section 1]{ZC} proved
+\[
+ \sqrt{L^2+27/32}\le
+ \min\left\{\frac{3A+1}{2\sqrt2},\sqrt{A(A+3/2)}\right\}.
+\]
+Thus $C_1\le\sqrt{243/184}<1.149197$ and $L-A<3/4$. This is the strongest rigorous universal numerical bound we found. Qian's proposed value near $1.13993$ uses a numerical Townes mass \cite{Qian}. The contribution of Theorem~\ref{one} to the global problem is attainment and compactness. The first version omitted these earlier works.
+
 We begin with a bilinear inequality whose constant is sharp in every dimension. We then determine how much of that constant survives when packets are spatially separated. The same oscillatory integral that prevents splitting in one mode produces the counterexample in three. Finally we analyze perturbations whose integrated coherent amplitude is small. This requires an estimate at the line where the interference with the vacuum changes sign.
 
 \section{The sharp cross-Wigner estimate}
@@ -105,6 +115,8 @@ Use $G_s(z)=s^{-d}\exp(-|z|^2/s)$ and convolution with $dm$. The vacuum has Wign
                \|f\|_2\le \E(f).
 \]
 For states of trace one, $\E\ge1$, and $\E\to1$ implies $\D\to0$ in each fixed dimension. These follow from \cite[Theorem 3 and Remark 12]{FNT}, applied to the convex function $-\sqrt u$. The squared $L^2(dm)$ norm of $\langle\bar z|f\rangle$ equals $\|f\|_2^2$ by the resolution of the identity.
+
+The bound and its optimality are due to Nistal \cite[Section 2]{Nistal}. We give the beam-splitter proof in our normalization, recording strictness for use in Corollary~\ref{compact}.
 
 \begin{proposition}\label{cross}
 For any two vectors of finite integrated coherent amplitude,
@@ -219,6 +231,8 @@ Choose a number strictly between $1.0006$ and the left side of \eqref{twelve}. F
 \end{proof}
 
 For the lower bound on $C_d$ in general, take two equally weighted packets at perpendicular angles, each a $d$-fold tensor power with squeezing $r$. Send their separation to infinity and then let $r\to\infty$. By \eqref{WL} and \eqref{gauss}, their interference alone contributes $2^{d/2}/\pi$ to the limiting ratio. In dimension three this falls short of one. The twelve angles in \eqref{twelve} increase the proportion of distinct pairs while maintaining enough angular separation.
+
+For comparison, Nistal \cite[Section 4]{Nistal} uses separation $10^{40}$ in physical position coordinates. Here the displacement scale is in coherent coordinates.
 
 \begin{proposition}\label{explicit}
 In three modes take the twelve $g_j$ above with $e^r=100$, put $L=10^{10}$ and take any unit $u\in\C^3$. The finite vector
@@ -343,7 +357,7 @@ Put $h_n=f_n-f$. Dominated convergence applied to $a_{f_n}-a_{h_n}$, bounded in 
 \[
          C_d\le C_d x^2+C_d(1-x)^2+2\lambda_d x(1-x).
 \]
-Since $\lambda_d<C_d$, this forces $x=1$. Thus $\E(h_n)\to0$, and \eqref{bilinear} gives convergence of the Wigner functions in $L^1$. Strictness in Proposition~\ref{cross} applied to $f,f$ proves $C_d<2^{d/2}$. When $C_d\le\lambda_d$ the strict bound follows immediately. The exponential rate now follows from the two-packet lower bound.
+Since $\lambda_d<C_d$, this forces $x=1$. Thus $\E(h_n)\to0$, and \eqref{bilinear} gives convergence of the Wigner functions in $L^1$. Strictness in Proposition~\ref{cross} applied to $f,f$ proves $C_d<2^{d/2}$. When $C_d\le\lambda_d$ the strict bound follows immediately. This also recovers the exponential rate in \cite[Section 5]{Nistal}.
 \end{proof}
 
 \section{A scalar estimate for holomorphic perturbations}
@@ -603,9 +617,9 @@ The vacuum realizes one. For the other lower bound use the scalar vectors $v_n$ 
 The accompanying Lean files verify the angular sum in \eqref{twelve}, the final finite margin in Proposition~\ref{explicit}, the scalar inequalities in Lemma~\ref{barrier} after the two Laplacians have been calculated, and the algebraic estimates combining the local costs. They also check $\lambda_1<0.91$ and the inequality excluding a split maximizing sequence in dimension one. The phase-space identities, differential calculations, compactness arguments and passages to limits are proved in the text.
 
 \section*{Acknowledgment}
-I thank Astra, an AI assistant from OpenAI, for identifying the local and multimode questions in Gagatsos's paper, developing the proofs and counterexamples, checking the literature, and preparing the manuscript and its verification files. \clearpage
+I thank Astra, an AI assistant from OpenAI, for identifying the local and multimode questions in Gagatsos's paper, developing the proofs and counterexamples, checking the literature, and preparing the manuscript and its verification files. I thank the maintainers of Open Quantum Problems for documenting the earlier results. In this revision I correct the attribution of the bilinear estimate, the multimode construction and the growth rate, and record the stronger one-mode bound. Astra compared the original manuscripts and prepared these corrections. \clearpage
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{FNT}
 R.~L.~Frank, F.~Nicola and P.~Tilli,
 \emph{The generalized Wehrl entropy bound in quantitative form},
@@ -619,6 +633,15 @@ C.~N.~Gagatsos,
 
 \bibitem{N}
 Z.~Nie, \href{https://ghoulrabbit.github.io/renyi-order-window/paper.pdf}{\emph{The exact Rényi-order window for phase-invariant light}}, preprint (2026).
+
+\bibitem{Nistal}
+J.~Nistal, \href{https://github.com/n1stal/conjecture-lab/tree/9c7da374c9c38715e5515e878fde47b40592238a/research/f19-wigner-husimi}{\emph{A sharp cross-Wigner--Husimi inequality and the failure of a multimode negativity conjecture}}, Conjecture Lab, 4 December 2026.
+
+\bibitem{ZC}
+X.~Zhang and Z.~Cui, \href{https://github.com/DelicateNorman/pc-90038/tree/5b07b5ef053d70867347f80edcadd4b8ca732cdc}{\emph{A two-axis bound on single-mode Wigner negativity}}, Physics Commons PC-90038, 15 December 2026.
+
+\bibitem{Qian}
+Q.~Qian, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/1790}{\emph{Review of Physics Commons submission 1209}}, issue 1790, 16 December 2026.
 
 \bibitem{O}
 oo research, \href{https://research.shunyaekam.com/papers/sparse-fock-coherence/}{\emph{Heterodyne bounds on Wigner negativity for sparse photon-number superpositions}}, manuscript (26 November 2026).
